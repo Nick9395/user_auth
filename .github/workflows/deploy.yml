@@ -1,0 +1,27 @@
+# .github/workflows/deploy.yml
+name: Deploy
+
+on:
+  push:
+    branches:
+      - main # mainブランチに変更が入ったとき動かす。
+
+jobs:
+  deploy:
+    name: fly.io
+    runs-on: ubuntu-latest
+
+    steps:
+      # コードをダウンロード
+      - name: コードをチェックアウト
+        uses: actions/checkout@v4
+
+      # flyctlをインストール
+      - name: flyctlをセットアップ
+        uses: superfly/flyctl-actions/setup-flyctl@main
+
+      # fly.ioにデプロイ
+      - name: デプロイ実行
+        run: flyctl deploy --remote-only
+        env:
+          FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
