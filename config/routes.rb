@@ -3,7 +3,7 @@ Rails.application.routes.draw do
   resources :passwords, param: :token  # パスワードリセット
 
   # アカウント作成
-  resources :registrations, only: %i[new create destroy], as: :registrations
+  resources :registrations, only: %i[new create destroy]
 
   root "home#index"
 
